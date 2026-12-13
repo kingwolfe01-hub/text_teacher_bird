@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Polly — Super Fun 1–8 動森英語互動教室 (v8.1 互動搶答版)</title>
+  <link rel="stylesheet" href="./css/style.css?v=8.1" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 頂部對話泡泡、連擊與星星計分 -->
+  <div class="ac-dialog-wrap">
+    <div class="ac-top-row">
+      <div class="ac-name-tag">Teacher Polly</div>
+      <div class="ac-badges">
+        <div class="ac-combo-tag" id="comboTag" style="display:none;">🔥 Combo x2</div>
+        <div class="ac-score-tag" id="scoreTag">⭐ 0</div>
+      </div>
+    </div>
+    <div class="ac-bubble" id="bubble">Hello! 點點看 Polly 或黑板，也可以按下「🎯 聽音搶答」挑戰喔！</div>
+  </div>
+
+  <!-- 左側收合展開按鈕（收合時顯示） -->
+  <button class="panel-expand-btn" id="btnExpandPanel" style="display:none;" title="展開課程面板">📚 課程選單 ▶</button>
+
+  <!-- 左側：Super Fun 1-8 冊課程點讀與故事面板（可收合） -->
+  <aside class="vocab-panel" id="vocabPanel">
+    <div class="vocab-header">
+      <div class="vocab-title">📚 Super Fun 1–8</div>
+      <button class="btn-collapse" id="btnCollapsePanel" title="收合選單，完整看黑板">◀ 收合</button>
+    </div>
+
+    <div class="selector-group">
+      <select id="bookSelect" aria-label="選擇冊別">
+        <option value="1">Super Fun 1（三上）</option>
+        <option value="2">Super Fun 2（三下）</option>
+        <option value="3">Super Fun 3（四上）</option>
+        <option value="4">Super Fun 4（四下）</option>
+        <option value="5">Super Fun 5（五上）</option>
+        <option value="6">Super Fun 6（五下）</option>
+        <option value="7">Super Fun 7（六上）</option>
+        <option value="8">Super Fun 8（六下）</option>
+      </select>
+
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="vocabularyUnits">單字/發音</button>
+        <button class="tab-btn" data-cat="sentenceUnits">句型</button>
+        <button class="tab-btn" data-cat="dailyTalkUnits">日常</button>
+        <button class="tab-btn" data-cat="storyUnits">故事</button>
+      </div>
+
+      <select id="unitSelect" aria-label="選擇單元"></select>
+    </div>
+
+    <!-- 故事/連續播放控制列 -->
+    <div class="story-controls" id="storyControls" style="display:none;">
+      <button class="btn-mini" id="btnPrevLine" title="上一句">⏮</button>
+      <button class="btn-mini btn-play-story" id="btnPlayStory">▶ 自動說故事</button>
+      <button class="btn-mini" id="btnNextLine" title="下一句">⏭</button>
+    </div>
+
+    <div class="vocab-list" id="vocabList"></div>
+
+    <div class="vocab-search">
+      <input type="text" id="dictInput" placeholder="查其他英文單字..." autocomplete="off" />
+      <button class="btn-search" id="btnSearch" title="免費字典查詢">🔍</button>
+    </div>
+  </aside>
+
+  <!-- 聽音搶答浮動面板（進入搶答模式時顯示） -->
+  <section class="quiz-overlay" id="quizOverlay" style="display:none;">
+    <div class="quiz-header">
+      <span class="quiz-badge" id="quizProgress">🎯 聽音搶答 第 1 題</span>
+      <div class="quiz-actions">
+        <button class="btn-quiz-tool btn-replay" id="btnQuizReplay">🔊 再聽一次</button>
+        <button class="btn-quiz-tool btn-skip" id="btnQuizSkip">⏭ 換題</button>
+        <button class="btn-quiz-tool btn-exit" id="btnQuizExit">✕ 結束</button>
+      </div>
+    </div>
+    <div class="quiz-options" id="quizOptions"></div>
+  </section>
+
+  <div id="canvas-container"></div>
+
+  <!-- 底部：互動動作、抽題、放大黑板與搶答列 -->
+  <div class="ui-panel">
+    <button class="btn-quiz"      id="btnQuiz">🎯 聽音搶答</button>
+    <button class="btn-mic"       id="btnMic">🎤 跟著唸</button>
+    <button class="btn-random"    id="btnRandom">🎲 隨機出題</button>
+    <button class="btn-zoom"      id="btnZoomBoard">🔍 放大黑板</button>
+    <button class="btn-speak"     id="btnSpeak">📖 帶讀</button>
+    <button class="btn-wave"      id="btnWave">👋 打招呼</button>
+    <button class="btn-jump"      id="btnJump">🦘 跳躍</button>
+    <button class="btn-happy"     id="btnHappy">✨ 開心</button>
+  </div>
+
+  <script type="module" src="./js/main.js?v=8.1"></script>
+</body>
+</html>
